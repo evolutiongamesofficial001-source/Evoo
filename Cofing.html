@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Evolution — Configurações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="settings">
+
+  <div id="app" class="app">
+    <div id="dashboard-screen" class="screen active">
+
+      <!-- SIDEBAR (desktop) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-dot"></div>
+          <span>EVO</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Perfil</span>
+          </button>
+          <button class="nav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+            <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+            <span>Atividade</span>
+          </button>
+          <button class="nav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Amigos</span>
+            <div class="notif-badge" id="friends-badge" style="display:none">0</div>
+          </button>
+          <button class="nav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            <span>Equipe</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Configurações</span>
+          </button>
+        </nav>
+
+        <button class="nav-item nav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </aside>
+
+      <!-- BOTTOM NAV (mobile) -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="bnav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil</span>
+        </button>
+        <button class="bnav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+          <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          <span>Atividade</span>
+        </button>
+        <button class="bnav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+          <div class="bnav-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="bnav-badge" id="bnav-friends-badge" style="display:none"></div>
+          </div>
+          <span>Amigos</span>
+        </button>
+        <button class="bnav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+          <span>Equipe</span>
+        </button>
+        <button class="bnav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Config.</span>
+        </button>
+        <button class="bnav-item bnav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+
+        <!-- SETTINGS TAB -->
+        <section id="tab-settings" class="tab-section active">
+          <div class="tab-header">
+            <h1>Configurações</h1>
+            <p class="tab-sub">Personalize sua experiência</p>
+          </div>
+
+          <div class="settings-sections">
+
+            <div class="settings-block">
+              <div class="settings-block-title">Aparência</div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Tema</div>
+                  <div class="setting-desc">Alterne entre modo escuro e claro</div>
+                </div>
+                <div class="theme-toggle-wrap">
+                  <button class="theme-btn" id="theme-dark-btn" onclick="setTheme('dark')" type="button">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    Escuro
+                  </button>
+                  <button class="theme-btn" id="theme-light-btn" onclick="setTheme('light')" type="button">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    Claro
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Modo Compacto</div>
+                  <div class="setting-desc">Reduz espaçamentos para telas menores</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="compact-mode-toggle" onchange="toggleCompactMode(this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Idioma</div>
+                  <div class="setting-desc">Idioma da interface</div>
+                </div>
+                <select class="setting-select" id="language-select" onchange="saveSetting('language', this.value)">
+                  <option value="pt-BR">🇧🇷 Português (BR)</option>
+                  <option value="en">🇺🇸 English</option>
+                  <option value="es">🇪🇸 Español</option>
+                  <option value="fr">🇫🇷 Français</option>
+                  <option value="de">🇩🇪 Deutsch</option>
+                  <option value="ja">🇯🇵 日本語</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Cor de destaque</div>
+                  <div class="setting-desc">Escolha a cor de acento do app</div>
+                </div>
+                <div class="accent-swatches" id="accent-swatches">
+                  <button class="accent-swatch" data-accent="indigo" style="--sw:#6366f1" onclick="setAccentColor('indigo')" type="button"></button>
+                  <button class="accent-swatch" data-accent="rose" style="--sw:#f43f5e" onclick="setAccentColor('rose')" type="button"></button>
+                  <button class="accent-swatch" data-accent="emerald" style="--sw:#10b981" onclick="setAccentColor('emerald')" type="button"></button>
+                  <button class="accent-swatch" data-accent="amber" style="--sw:#f59e0b" onclick="setAccentColor('amber')" type="button"></button>
+                  <button class="accent-swatch" data-accent="sky" style="--sw:#0ea5e9" onclick="setAccentColor('sky')" type="button"></button>
+                  <button class="accent-swatch" data-accent="mono" style="--sw:#a0a0a0" onclick="setAccentColor('mono')" type="button"></button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Tamanho da fonte</div>
+                  <div class="setting-desc">Ajuste o tamanho do texto do app</div>
+                </div>
+                <select class="setting-select" id="font-size-select" onchange="setFontSize(this.value)">
+                  <option value="small">Pequena</option>
+                  <option value="medium" selected>Média</option>
+                  <option value="large">Grande</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Papel de parede do chat</div>
+                  <div class="setting-desc">Fundo com textura sutil nas conversas</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="chat-wallpaper-toggle" onchange="saveSetting('chatWallpaper', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title">Conta</div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">EVO ID</div>
+                  <div class="setting-desc">Seu identificador único Evolution</div>
+                </div>
+                <div class="evo-id-copy-row">
+                  <span id="settings-evo-id" class="mono-text">—</span>
+                  <button class="btn-ghost-sm" onclick="copyEvoId()" type="button">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Status Online</div>
+                  <div class="setting-desc">Mostrar quando você está ativo</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="online-status-toggle" onchange="saveSetting('onlineStatus', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Notificações push</div>
+                  <div class="setting-desc">Avisos de mensagens e atividades</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="push-notif-toggle" onchange="saveSetting('pushNotifications', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Economia de dados</div>
+                  <div class="setting-desc">Reduz qualidade de mídia enviada no chat</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="data-saver-toggle" onchange="saveSetting('dataSaver', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Cache local</div>
+                  <div class="setting-desc">Limpa o histórico de atividades salvo neste dispositivo</div>
+                </div>
+                <button class="btn-ghost-sm" onclick="clearLocalCache()" type="button">Limpar</button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Login automático</div>
+                  <div class="setting-desc">Permanecer conectado neste dispositivo</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="auto-login-toggle" onchange="saveSetting('autoLogin', this.checked)" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Quem pode me adicionar</div>
+                  <div class="setting-desc">Controle pedidos de amizade por EVO ID</div>
+                </div>
+                <select class="setting-select" id="friend-privacy-select" onchange="saveSetting('friendPrivacy', this.value)">
+                  <option value="everyone">Todos</option>
+                  <option value="nobody">Ninguém</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Mensagens temporárias</div>
+                  <div class="setting-desc">Toda mensagem (texto, foto, vídeo, áudio) é apagada automaticamente após 30 dias</div>
+                </div>
+                <div class="status-pill active">Ativo</div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Exportar Dados</div>
+                  <div class="setting-desc">Baixar todas as informações da sua conta em JSON</div>
+                </div>
+                <button class="btn-ghost-sm" onclick="exportAccountData()" type="button">
+                  <svg viewBox="0 0 24 24" width="13" height="13"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Exportar
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title">Segurança</div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Trocar Senha</div>
+                  <div class="setting-desc">Redefina usando sua pergunta de segurança</div>
+                </div>
+                <button class="btn-ghost-sm" onclick="openChangePassword()" type="button">Alterar</button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Verificação de email</div>
+                  <div class="setting-desc">Conta verificada por email</div>
+                </div>
+                <div class="status-pill active">Ativo</div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Sessões ativas</div>
+                  <div class="setting-desc">Este dispositivo</div>
+                </div>
+                <button class="btn-ghost-sm danger" onclick="handleLogout()" type="button">Encerrar</button>
+              </div>
+            </div>
+
+            <div class="settings-block">
+              <div class="settings-block-title">Sobre</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Versão do app</div>
+                  <div class="setting-desc">Evolution Account System</div>
+                </div>
+                <span class="mono-text">v2.1.0</span>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Status da conexão</div>
+                  <div class="setting-desc">Sincronização em tempo real</div>
+                </div>
+                <div class="status-pill active">Conectado</div>
+              </div>
+            </div>
+
+            <div class="settings-block danger-zone">
+              <div class="settings-block-title">Zona de Perigo</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-name">Excluir Conta</div>
+                  <div class="setting-desc">Esta ação é irreversível</div>
+                </div>
+                <button class="btn-ghost-sm danger" onclick="confirmDeleteAccount()" type="button">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div><!-- /app -->
+
+  <!-- MODAL CONFIRM LOGOUT -->
+  <div id="modal-confirm-logout" class="modal-overlay hidden" onclick="closeModal('modal-confirm-logout')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Sair da conta</h3>
+        <button class="modal-close" onclick="closeModal('modal-confirm-logout')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--text-2);line-height:1.6">Tem certeza que deseja encerrar a sessão atual? Você precisará fazer login novamente.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-confirm-logout')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleLogout()" type="button" style="background:var(--danger);color:#fff">Sair</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL CHANGE PW -->
+  <div id="modal-change-pw" class="modal-overlay hidden" onclick="closeModal('modal-change-pw')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Trocar Senha</h3>
+        <button class="modal-close" onclick="closeModal('modal-change-pw')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Resposta da pergunta de segurança</label>
+          <input type="text" id="cpw-answer" placeholder="Sua resposta" />
+        </div>
+        <div class="input-group">
+          <label>Nova Senha</label>
+          <input type="password" id="cpw-new" placeholder="••••••••" />
+        </div>
+        <div class="input-group">
+          <label>Confirmar Nova Senha</label>
+          <input type="password" id="cpw-confirm" placeholder="••••••••" />
+        </div>
+        <div id="cpw-error" class="error-msg hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-change-pw')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleChangePassword()" type="button">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Toast -->
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Firebase -->
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

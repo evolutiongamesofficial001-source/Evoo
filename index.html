@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Evolution — Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="auth">
+
+  <!-- SPLASH -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">
+      <div class="splash-wordmark">EVO</div>
+      <div class="splash-bar"></div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app hidden">
+
+    <!-- ══ AUTH SCREEN ══ -->
+    <div id="auth-screen" class="screen active">
+      <div class="auth-bg">
+        <div class="grid-lines"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+      </div>
+
+      <div class="auth-container">
+        <div class="auth-brand">
+          <span class="brand-name">Evolution</span>
+          <span class="brand-tag">Account System</span>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login-form" class="auth-card">
+          <h2 class="form-title">Entrar</h2>
+          <p class="form-sub">Bem-vindo de volta.</p>
+
+          <div class="input-group">
+            <label>Email ou Username</label>
+            <input type="text" id="login-identifier" placeholder="voce@email.com" autocomplete="off" autocapitalize="none" />
+          </div>
+          <div class="input-group">
+            <label>Senha</label>
+            <div class="input-pw-wrap">
+              <input type="password" id="login-password" placeholder="••••••••" />
+              <button class="pw-toggle" onclick="togglePw('login-password', this)" type="button">
+                <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-link forgot-link" onclick="showScreen('forgot-form')" type="button">Esqueci minha senha</button>
+
+          <button class="btn-primary" onclick="handleLogin()" type="button" id="login-btn">
+            <span>Acessar</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <p class="auth-switch">Não tem conta? <button class="btn-link" onclick="showScreen('register-form')" type="button">Criar agora</button></p>
+          <div id="login-error" class="error-msg hidden"></div>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="register-form" class="auth-card hidden">
+          <h2 class="form-title">Criar Conta</h2>
+          <p class="form-sub">Junte-se à Evolution.</p>
+
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label>Nome Completo</label>
+              <input type="text" id="reg-name" placeholder="Seu nome" autocomplete="name" />
+            </div>
+            <div class="input-group">
+              <label>Username</label>
+              <div class="input-prefix-wrap">
+                <span class="prefix">@</span>
+                <input type="text" id="reg-username" placeholder="username" autocapitalize="none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" placeholder="voce@email.com" autocomplete="email" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label>Senha</label>
+              <div class="input-pw-wrap">
+                <input type="password" id="reg-password" placeholder="••••••••" autocomplete="new-password" oninput="updatePasswordStrength(this.value)" />
+                <button class="pw-toggle" onclick="togglePw('reg-password', this)" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-strength-fill"></div></div>
+              <span class="pw-strength-label" id="pw-strength-label"></span>
+            </div>
+            <div class="input-group">
+              <label>Confirmar Senha</label>
+              <div class="input-pw-wrap">
+                <input type="password" id="reg-password-confirm" placeholder="••••••••" autocomplete="new-password" />
+                <button class="pw-toggle" onclick="togglePw('reg-password-confirm', this)" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Data de Nascimento</label>
+            <input type="date" id="reg-dob" />
+          </div>
+
+          <div class="input-group">
+            <label>País</label>
+            <select id="reg-country">
+              <option value="">Selecione...</option>
+              <option value="BR">🇧🇷 Brasil</option>
+              <option value="US">🇺🇸 Estados Unidos</option>
+              <option value="PT">🇵🇹 Portugal</option>
+              <option value="AR">🇦🇷 Argentina</option>
+              <option value="FR">🇫🇷 França</option>
+              <option value="DE">🇩🇪 Alemanha</option>
+              <option value="JP">🇯🇵 Japão</option>
+              <option value="GB">🇬🇧 Reino Unido</option>
+              <option value="CA">🇨🇦 Canadá</option>
+              <option value="MX">🇲🇽 México</option>
+              <option value="OTHER">🌍 Outro</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Pergunta de segurança <span class="label-hint">(usada na recuperação de senha)</span></label>
+            <select id="reg-sec-question">
+              <option value="">Selecione uma pergunta...</option>
+              <option value="pet">Qual o nome do seu primeiro animal de estimação?</option>
+              <option value="city">Em qual cidade você nasceu?</option>
+              <option value="school">Qual o nome da sua primeira escola?</option>
+              <option value="mother">Qual o nome do meio da sua mãe?</option>
+              <option value="car">Qual foi o modelo do seu primeiro carro?</option>
+            </select>
+            <input type="text" id="reg-sec-answer" placeholder="Sua resposta secreta" style="margin-top:8px" />
+          </div>
+
+          <button class="btn-primary" onclick="handleRegister()" type="button" id="register-btn">
+            <span>Continuar</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <p class="auth-switch">Já tem conta? <button class="btn-link" onclick="showScreen('login-form')" type="button">Entrar</button></p>
+          <div id="register-error" class="error-msg hidden"></div>
+        </div>
+
+        <!-- EMAIL VERIFICATION — link via email -->
+        <div id="verify-form" class="auth-card hidden">
+          <div class="verify-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h2 class="form-title">Verifique seu Email</h2>
+          <p class="form-sub">Enviamos um link de verificação para <strong id="verify-email-display"></strong></p>
+
+          <div class="verify-steps">
+            <div class="verify-step">
+              <div class="step-num">1</div>
+              <div class="step-text">Abra sua caixa de entrada</div>
+            </div>
+            <div class="verify-step">
+              <div class="step-num">2</div>
+              <div class="step-text">Clique no link <strong>"Verificar minha conta"</strong></div>
+            </div>
+            <div class="verify-step">
+              <div class="step-num">3</div>
+              <div class="step-text">Volte aqui e clique em <strong>Já verifiquei</strong></div>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="handleVerifyEmail()" type="button" id="verify-btn">
+            <span>Já verifiquei</span>
+            <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+          </button>
+
+          <button class="btn-secondary" onclick="resendVerification()" type="button" style="margin-top:10px">
+            Reenviar email
+          </button>
+
+          <div id="verify-error" class="error-msg hidden"></div>
+          <div id="verify-success" class="success-msg hidden"></div>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div id="forgot-form" class="auth-card hidden">
+          <h2 class="form-title">Recuperar Acesso</h2>
+          <p class="form-sub">Responda sua pergunta de segurança.</p>
+
+          <div class="input-group">
+            <label>Email da conta</label>
+            <input type="email" id="forgot-email" placeholder="voce@email.com" />
+          </div>
+
+          <button class="btn-secondary" onclick="loadSecurityQuestion()" type="button" style="margin-bottom:16px">Buscar pergunta</button>
+
+          <div id="sec-question-block" class="hidden">
+            <div class="input-group">
+              <label id="sec-question-label">—</label>
+              <input type="text" id="forgot-answer" placeholder="Sua resposta" />
+            </div>
+            <div class="input-group">
+              <label>Nova Senha</label>
+              <input type="password" id="forgot-new-pw" placeholder="••••••••" />
+            </div>
+            <button class="btn-primary" onclick="handleResetPassword()" type="button">
+              <span>Redefinir Senha</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <button class="btn-link" onclick="showScreen('login-form')" type="button" style="margin-top:16px">← Voltar</button>
+          <div id="forgot-error" class="error-msg hidden"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app -->
+
+  <!-- Toast -->
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Firebase -->
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

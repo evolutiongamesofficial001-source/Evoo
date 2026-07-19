@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Evolution — Amigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="friends">
+
+  <div id="app" class="app">
+    <div id="dashboard-screen" class="screen active">
+
+      <!-- SIDEBAR (desktop) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-dot"></div>
+          <span>EVO</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Perfil</span>
+          </button>
+          <button class="nav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+            <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+            <span>Atividade</span>
+          </button>
+          <button class="nav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Amigos</span>
+            <div class="notif-badge" id="friends-badge" style="display:none">0</div>
+          </button>
+          <button class="nav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            <span>Equipe</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Configurações</span>
+          </button>
+        </nav>
+
+        <button class="nav-item nav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </aside>
+
+      <!-- BOTTOM NAV (mobile) -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="bnav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil</span>
+        </button>
+        <button class="bnav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+          <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          <span>Atividade</span>
+        </button>
+        <button class="bnav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+          <div class="bnav-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="bnav-badge" id="bnav-friends-badge" style="display:none"></div>
+          </div>
+          <span>Amigos</span>
+        </button>
+        <button class="bnav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+          <span>Equipe</span>
+        </button>
+        <button class="bnav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Config.</span>
+        </button>
+        <button class="bnav-item bnav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+
+        <!-- FRIENDS TAB -->
+        <section id="tab-friends" class="tab-section active">
+          <div class="tab-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <h1>Amigos</h1>
+              <p class="tab-sub">Converse, envie mídia e crie grupos</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-ghost-sm" onclick="openModal('modal-add-friend')" type="button">
+                <svg viewBox="0 0 24 24" width="13" height="13"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                Adicionar
+              </button>
+              <button class="btn-ghost-sm" onclick="openNewGroupModal()" type="button">
+                <svg viewBox="0 0 24 24" width="13" height="13"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Novo Grupo
+              </button>
+            </div>
+          </div>
+
+          <div id="friend-requests-block" class="friend-requests-block hidden">
+            <div class="settings-block-title">Pedidos de amizade</div>
+            <div id="friend-requests-list"></div>
+          </div>
+
+          <div id="friends-list" class="friends-list">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <p>Você ainda não tem amigos. Adicione pelo EVO ID!</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div><!-- /app -->
+
+  <!-- MODAL CONFIRM LOGOUT -->
+  <div id="modal-confirm-logout" class="modal-overlay hidden" onclick="closeModal('modal-confirm-logout')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Sair da conta</h3>
+        <button class="modal-close" onclick="closeModal('modal-confirm-logout')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--text-2);line-height:1.6">Tem certeza que deseja encerrar a sessão atual? Você precisará fazer login novamente.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-confirm-logout')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleLogout()" type="button" style="background:var(--danger);color:#fff">Sair</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL ADD FRIEND -->
+  <div id="modal-add-friend" class="modal-overlay hidden" onclick="closeModal('modal-add-friend')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Adicionar Amigo</h3>
+        <button class="modal-close" onclick="closeModal('modal-add-friend')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>EVO ID do seu amigo</label>
+          <input type="text" id="add-friend-id" placeholder="EVO-XXXX-XXXX-XXXX" autocapitalize="characters" />
+        </div>
+        <div id="add-friend-error" class="error-msg hidden"></div>
+        <div id="add-friend-success" class="success-msg hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-add-friend')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleAddFriend()" type="button" id="add-friend-btn">Enviar pedido</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL NEW GROUP -->
+  <div id="modal-new-group" class="modal-overlay hidden" onclick="closeModal('modal-new-group')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Novo Grupo</h3>
+        <button class="modal-close" onclick="closeModal('modal-new-group')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Nome do grupo</label>
+          <input type="text" id="new-group-name" placeholder="Ex: Galera do trampo" />
+        </div>
+        <div class="input-group">
+          <label>Selecione os amigos</label>
+          <div id="new-group-members" class="member-picker">
+            <p class="tab-sub" style="padding:8px 0">Adicione amigos primeiro para criar um grupo.</p>
+          </div>
+        </div>
+        <div id="new-group-error" class="error-msg hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-new-group')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleCreateGroup()" type="button" id="new-group-btn">Criar</button>
+      </div>
+    </div>
+  </div>
+  <!-- CHAT OVERLAY -->
+  <div id="chat-overlay" class="chat-overlay hidden">
+    <div class="chat-header">
+      <button class="chat-back-btn" onclick="closeChat()" type="button">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="chat-avatar" id="chat-header-avatar"></div>
+      <div style="flex:1;min-width:0">
+        <div class="chat-header-name" id="chat-header-name">—</div>
+        <div class="chat-header-sub" id="chat-header-sub">—</div>
+      </div>
+      <button class="chat-info-btn" id="chat-info-btn" onclick="toggleChatMembers()" type="button" title="Membros">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+    </div>
+    <div id="chat-members-panel" class="chat-members-panel hidden"></div>
+    <div id="chat-messages" class="chat-messages">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <p>Diga oi! As mensagens somem após 30 dias.</p>
+      </div>
+    </div>
+    <div class="chat-input-bar">
+      <input type="file" id="chat-image-input" accept="image/*" class="hidden" onchange="handleChatMediaSelect(event,'image')" />
+      <input type="file" id="chat-video-input" accept="video/*" class="hidden" onchange="handleChatMediaSelect(event,'video')" />
+      <button class="chat-attach-btn" onclick="document.getElementById('chat-image-input').click()" type="button" title="Enviar foto">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </button>
+      <button class="chat-attach-btn" onclick="document.getElementById('chat-video-input').click()" type="button" title="Enviar vídeo">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </button>
+      <button class="chat-attach-btn" id="chat-audio-btn" onclick="toggleAudioRecording()" type="button" title="Gravar áudio">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      </button>
+      <input type="text" id="chat-text-input" placeholder="Escreva uma mensagem..." onkeydown="if(event.key==='Enter')sendChatText()" />
+      <button class="chat-send-btn" onclick="sendChatText()" type="button">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- Toast -->
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Firebase -->
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

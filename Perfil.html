@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Evolution — Perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="profile">
+
+  <div id="app" class="app">
+    <div id="dashboard-screen" class="screen active">
+
+      <!-- SIDEBAR (desktop) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-dot"></div>
+          <span>EVO</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Perfil</span>
+          </button>
+          <button class="nav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+            <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+            <span>Atividade</span>
+          </button>
+          <button class="nav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Amigos</span>
+            <div class="notif-badge" id="friends-badge" style="display:none">0</div>
+          </button>
+          <button class="nav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            <span>Equipe</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Configurações</span>
+          </button>
+        </nav>
+
+        <button class="nav-item nav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </aside>
+
+      <!-- BOTTOM NAV (mobile) -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="bnav-item active" data-tab="profile" onclick="goToPage('perfil.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil</span>
+        </button>
+        <button class="bnav-item" data-tab="activity" onclick="goToPage('atividade.html')" type="button">
+          <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          <span>Atividade</span>
+        </button>
+        <button class="bnav-item" data-tab="friends" onclick="goToPage('amigos.html')" type="button">
+          <div class="bnav-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="bnav-badge" id="bnav-friends-badge" style="display:none"></div>
+          </div>
+          <span>Amigos</span>
+        </button>
+        <button class="bnav-item" data-tab="team" onclick="goToPage('equipe.html')" type="button">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+          <span>Equipe</span>
+        </button>
+        <button class="bnav-item" data-tab="settings" onclick="goToPage('config.html')" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Config.</span>
+        </button>
+        <button class="bnav-item bnav-logout" onclick="confirmLogout()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </button>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+
+        <!-- PROFILE TAB -->
+        <section id="tab-profile" class="tab-section active">
+          <div class="tab-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <h1>Meu Perfil</h1>
+              <p class="tab-sub">Gerencie sua identidade Evolution</p>
+            </div>
+            <button class="btn-ghost-sm" onclick="openEditProfile()" type="button" style="flex-shrink:0;margin-top:8px">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Editar Perfil
+            </button>
+          </div>
+
+          <!-- Profile completion bar -->
+          <div class="profile-completion" id="profile-completion">
+            <div class="completion-header">
+              <span class="completion-label">Perfil completo</span>
+              <span class="completion-pct" id="completion-pct">0%</span>
+            </div>
+            <div class="completion-bar"><div class="completion-fill" id="completion-fill"></div></div>
+            <div class="completion-tips" id="completion-tips"></div>
+          </div>
+
+          <div class="profile-hero">
+            <div class="avatar-zone">
+              <div class="avatar-ring">
+                <div class="avatar-wrap" id="avatar-display">
+                  <img id="avatar-img" src="" alt="Avatar" class="hidden" />
+                  <div id="avatar-initials" class="avatar-initials"></div>
+                </div>
+              </div>
+              <button class="avatar-edit-btn" onclick="document.getElementById('avatar-input').click()" type="button">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+            </div>
+            <div class="profile-info-hero">
+              <h2 id="profile-display-name">—</h2>
+              <p id="profile-display-username" class="username-tag"></p>
+              <p id="profile-display-bio" class="profile-bio-text"></p>
+              <div class="profile-badges" id="profile-badges"></div>
+              <div class="evo-id-pill" id="evo-id-pill">
+                <span class="evo-id-label">EVO ID</span>
+                <span id="evo-id-value">—</span>
+                <button onclick="copyEvoId()" class="copy-mini" type="button">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-cards">
+            <div class="info-card">
+              <div class="info-card-title">Informações Pessoais</div>
+              <div class="info-row">
+                <span class="info-label">Nome</span>
+                <span class="info-value" id="info-name">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value" id="info-email">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">País</span>
+                <span class="info-value" id="info-country">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Nascimento</span>
+                <span class="info-value" id="info-dob">—</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Membro desde</span>
+                <span class="info-value" id="info-joined">—</span>
+              </div>
+            </div>
+
+            <div class="info-card stats-card">
+              <div class="info-card-title">Conta Evolution</div>
+              <div class="stat-grid">
+                <div class="stat-item">
+                  <div class="stat-num" id="stat-evo-id">—</div>
+                  <div class="stat-label">EVO ID</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-num" id="stat-friends">0</div>
+                  <div class="stat-label">Amigos</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-num" id="stat-days">0</div>
+                  <div class="stat-label">Dias ativo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div><!-- /app -->
+
+  <!-- MODAL CONFIRM LOGOUT -->
+  <div id="modal-confirm-logout" class="modal-overlay hidden" onclick="closeModal('modal-confirm-logout')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Sair da conta</h3>
+        <button class="modal-close" onclick="closeModal('modal-confirm-logout')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--text-2);line-height:1.6">Tem certeza que deseja encerrar a sessão atual? Você precisará fazer login novamente.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-confirm-logout')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleLogout()" type="button" style="background:var(--danger);color:#fff">Sair</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL EDIT PROFILE -->
+  <div id="modal-edit-profile" class="modal-overlay hidden" onclick="closeModal('modal-edit-profile')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Editar Perfil</h3>
+        <button class="modal-close" onclick="closeModal('modal-edit-profile')" type="button">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Nome Completo</label>
+          <input type="text" id="edit-name" placeholder="Seu nome completo" />
+        </div>
+        <div class="input-group">
+          <label>Bio <span class="label-hint">(máx. 120 caracteres)</span></label>
+          <div style="position:relative">
+            <textarea id="edit-bio" placeholder="Uma breve descrição sobre você..." maxlength="120" class="bio-textarea"></textarea>
+            <span class="bio-char-count" id="bio-char-count">0/120</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>País</label>
+          <select id="edit-country">
+            <option value="">Selecione...</option>
+            <option value="BR">🇧🇷 Brasil</option>
+            <option value="US">🇺🇸 Estados Unidos</option>
+            <option value="PT">🇵🇹 Portugal</option>
+            <option value="AR">🇦🇷 Argentina</option>
+            <option value="FR">🇫🇷 França</option>
+            <option value="DE">🇩🇪 Alemanha</option>
+            <option value="JP">🇯🇵 Japão</option>
+            <option value="GB">🇬🇧 Reino Unido</option>
+            <option value="CA">🇨🇦 Canadá</option>
+            <option value="MX">🇲🇽 México</option>
+            <option value="OTHER">🌍 Outro</option>
+          </select>
+        </div>
+        <div id="edit-profile-error" class="error-msg hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal('modal-edit-profile')" type="button">Cancelar</button>
+        <button class="btn-primary" onclick="handleEditProfile()" type="button" id="edit-profile-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Toast -->
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Firebase -->
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
